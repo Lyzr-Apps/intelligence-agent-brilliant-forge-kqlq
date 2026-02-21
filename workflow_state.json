@@ -1,0 +1,20 @@
+{
+  "agents": {
+    "transcript_analyzer": {
+      "agent_id": "69996e01771423cce61cd171",
+      "name": "Transcript Analyzer Agent"
+    },
+    "action_item_extractor": {
+      "agent_id": "69996e02771423cce61cd173",
+      "name": "Action Item Extractor Agent"
+    },
+    "meeting_analysis_coordinator": {
+      "agent_id": "69996e1c3f15947a386b5bc7",
+      "name": "Meeting Analysis Coordinator"
+    },
+    "meeting_distribution": {
+      "agent_id": "69996e3ac9d9dd3effccca26",
+      "name": "Meeting Distribution Agent"
+    }
+  }
+}

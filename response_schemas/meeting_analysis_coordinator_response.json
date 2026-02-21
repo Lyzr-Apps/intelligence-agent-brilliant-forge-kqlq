@@ -1,0 +1,132 @@
+{
+  "agent_name": "Meeting Analysis Coordinator",
+  "agent_id": "69996e1c3f15947a386b5bc7",
+  "description": "Coordinates transcript analysis sub-agents, aggregates structured outputs (summary, decisions, action items, risks, open questions) into a unified meeting report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "meeting_metadata": {
+      "title": "string",
+      "date": "string",
+      "meeting_type": "string",
+      "attendees": [
+        "string"
+      ]
+    },
+    "executive_summary": "string",
+    "decisions": [
+      {
+        "decision": "string",
+        "owner": "string",
+        "date": "string",
+        "rationale": "string"
+      }
+    ],
+    "action_items": [
+      {
+        "title": "string",
+        "owner": "string",
+        "assignment_type": "string",
+        "due_date": "string",
+        "priority": "string",
+        "description": "string",
+        "tags": [
+          "string"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "issue": "string",
+        "raised_by": "string",
+        "impact": "string",
+        "suggested_owner": "string"
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "string",
+        "raised_by": "string",
+        "suggested_resolver": "string"
+      }
+    ],
+    "follow_up_meeting": {
+      "detected": "boolean",
+      "suggested_date": "string",
+      "purpose": "string",
+      "attendees": [
+        "string"
+      ],
+      "duration_minutes": "number"
+    },
+    "topic_segments": [
+      {
+        "topic": "string",
+        "summary": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "meeting_metadata": {
+      "title": "sample string",
+      "date": "sample string",
+      "meeting_type": "sample string",
+      "attendees": [
+        "sample string"
+      ]
+    },
+    "executive_summary": "sample string",
+    "decisions": [
+      {
+        "decision": "sample string",
+        "owner": "sample string",
+        "date": "sample string",
+        "rationale": "sample string"
+      }
+    ],
+    "action_items": [
+      {
+        "title": "sample string",
+        "owner": "sample string",
+        "assignment_type": "sample string",
+        "due_date": "sample string",
+        "priority": "sample string",
+        "description": "sample string",
+        "tags": [
+          "sample string"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "issue": "sample string",
+        "raised_by": "sample string",
+        "impact": "sample string",
+        "suggested_owner": "sample string"
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "sample string",
+        "raised_by": "sample string",
+        "suggested_resolver": "sample string"
+      }
+    ],
+    "follow_up_meeting": {
+      "detected": false,
+      "suggested_date": "sample string",
+      "purpose": "sample string",
+      "attendees": [
+        "sample string"
+      ],
+      "duration_minutes": 0
+    },
+    "topic_segments": [
+      {
+        "topic": "sample string",
+        "summary": "sample string"
+      }
+    ]
+  }
+}

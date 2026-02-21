@@ -1,0 +1,99 @@
+{
+  "agent_name": "Meeting Distribution Agent",
+  "agent_id": "69996e3ac9d9dd3effccca26",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "distribution_status": {
+        "type": "object",
+        "properties": {
+          "slack_channel_post": {
+            "type": "object",
+            "properties": {
+              "success": { "type": "boolean" },
+              "channel": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "required": ["success", "channel", "message"],
+            "additionalProperties": false
+          },
+          "slack_dms": {
+            "type": "object",
+            "properties": {
+              "total_sent": { "type": "number" },
+              "successful": { "type": "number" },
+              "failed": { "type": "number" },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "recipient": { "type": "string" },
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  },
+                  "required": ["recipient", "success", "message"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["total_sent", "successful", "failed", "details"],
+            "additionalProperties": false
+          },
+          "email_digests": {
+            "type": "object",
+            "properties": {
+              "total_sent": { "type": "number" },
+              "successful": { "type": "number" },
+              "failed": { "type": "number" },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "recipient": { "type": "string" },
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" }
+                  },
+                  "required": ["recipient", "success", "message"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["total_sent", "successful", "failed", "details"],
+            "additionalProperties": false
+          },
+          "notion_sync": {
+            "type": "object",
+            "properties": {
+              "success": { "type": "boolean" },
+              "page_url": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "required": ["success", "page_url", "message"],
+            "additionalProperties": false
+          },
+          "calendar_invite": {
+            "type": "object",
+            "properties": {
+              "success": { "type": "boolean" },
+              "event_date": { "type": "string" },
+              "message": { "type": "string" }
+            },
+            "required": ["success", "event_date", "message"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["slack_channel_post", "slack_dms", "email_digests", "notion_sync", "calendar_invite"],
+        "additionalProperties": false
+      },
+      "overall_success": { "type": "boolean" },
+      "summary": { "type": "string" }
+    },
+    "required": ["distribution_status", "overall_success", "summary"],
+    "additionalProperties": false
+  }
+}

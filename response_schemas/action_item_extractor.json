@@ -1,0 +1,52 @@
+{
+  "agent_name": "Action Item Extractor Agent",
+  "agent_id": "69996e02771423cce61cd173",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "action_items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "owner": { "type": "string" },
+            "assignment_type": { "type": "string" },
+            "due_date": { "type": "string" },
+            "priority": { "type": "string" },
+            "description": { "type": "string" },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "required": ["title", "owner", "assignment_type", "due_date", "priority", "description", "tags"],
+          "additionalProperties": false
+        }
+      },
+      "follow_up_meeting": {
+        "type": "object",
+        "properties": {
+          "detected": { "type": "boolean" },
+          "suggested_date": { "type": "string" },
+          "purpose": { "type": "string" },
+          "attendees": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "duration_minutes": { "type": "number" }
+        },
+        "required": ["detected", "suggested_date", "purpose", "attendees", "duration_minutes"],
+        "additionalProperties": false
+      },
+      "total_items": { "type": "number" },
+      "unassigned_count": { "type": "number" },
+      "high_priority_count": { "type": "number" }
+    },
+    "required": ["action_items", "follow_up_meeting", "total_items", "unassigned_count", "high_priority_count"],
+    "additionalProperties": false
+  }
+}

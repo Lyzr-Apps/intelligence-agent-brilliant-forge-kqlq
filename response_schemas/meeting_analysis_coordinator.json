@@ -1,0 +1,117 @@
+{
+  "agent_name": "Meeting Analysis Coordinator",
+  "agent_id": "69996e1c3f15947a386b5bc7",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "meeting_metadata": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "date": { "type": "string" },
+          "meeting_type": { "type": "string" },
+          "attendees": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["title", "date", "meeting_type", "attendees"],
+        "additionalProperties": false
+      },
+      "executive_summary": { "type": "string" },
+      "decisions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decision": { "type": "string" },
+            "owner": { "type": "string" },
+            "date": { "type": "string" },
+            "rationale": { "type": "string" }
+          },
+          "required": ["decision", "owner", "date", "rationale"],
+          "additionalProperties": false
+        }
+      },
+      "action_items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "owner": { "type": "string" },
+            "assignment_type": { "type": "string" },
+            "due_date": { "type": "string" },
+            "priority": { "type": "string" },
+            "description": { "type": "string" },
+            "tags": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "required": ["title", "owner", "assignment_type", "due_date", "priority", "description", "tags"],
+          "additionalProperties": false
+        }
+      },
+      "risks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "issue": { "type": "string" },
+            "raised_by": { "type": "string" },
+            "impact": { "type": "string" },
+            "suggested_owner": { "type": "string" }
+          },
+          "required": ["issue", "raised_by", "impact", "suggested_owner"],
+          "additionalProperties": false
+        }
+      },
+      "open_questions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "question": { "type": "string" },
+            "raised_by": { "type": "string" },
+            "suggested_resolver": { "type": "string" }
+          },
+          "required": ["question", "raised_by", "suggested_resolver"],
+          "additionalProperties": false
+        }
+      },
+      "follow_up_meeting": {
+        "type": "object",
+        "properties": {
+          "detected": { "type": "boolean" },
+          "suggested_date": { "type": "string" },
+          "purpose": { "type": "string" },
+          "attendees": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "duration_minutes": { "type": "number" }
+        },
+        "required": ["detected", "suggested_date", "purpose", "attendees", "duration_minutes"],
+        "additionalProperties": false
+      },
+      "topic_segments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "topic": { "type": "string" },
+            "summary": { "type": "string" }
+          },
+          "required": ["topic", "summary"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["meeting_metadata", "executive_summary", "decisions", "action_items", "risks", "open_questions", "follow_up_meeting", "topic_segments"],
+    "additionalProperties": false
+  }
+}

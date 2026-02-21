@@ -1,0 +1,98 @@
+{
+  "agent_name": "Meeting Distribution Agent",
+  "agent_id": "69996e3ac9d9dd3effccca26",
+  "description": "After user approval, posts formatted summary to Slack channel, sends individual Slack DMs to task owners, emails personalized digests to all attendees via Gmail, drafts follow-up calendar invites for organizer confirmation, and syncs structured meeting entry to Notion",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "distribution_status": {
+      "slack_channel_post": {
+        "success": "boolean",
+        "channel": "string",
+        "message": "string"
+      },
+      "slack_dms": {
+        "total_sent": "number",
+        "successful": "number",
+        "failed": "number",
+        "details": [
+          {
+            "recipient": "string",
+            "success": "boolean",
+            "message": "string"
+          }
+        ]
+      },
+      "email_digests": {
+        "total_sent": "number",
+        "successful": "number",
+        "failed": "number",
+        "details": [
+          {
+            "recipient": "string",
+            "success": "boolean",
+            "message": "string"
+          }
+        ]
+      },
+      "notion_sync": {
+        "success": "boolean",
+        "page_url": "string",
+        "message": "string"
+      },
+      "calendar_invite": {
+        "success": "boolean",
+        "event_date": "string",
+        "message": "string"
+      }
+    },
+    "overall_success": "boolean",
+    "summary": "string"
+  },
+  "example_response": {
+    "distribution_status": {
+      "slack_channel_post": {
+        "success": false,
+        "channel": "sample string",
+        "message": "sample string"
+      },
+      "slack_dms": {
+        "total_sent": 0,
+        "successful": 0,
+        "failed": 0,
+        "details": [
+          {
+            "recipient": "sample string",
+            "success": false,
+            "message": "sample string"
+          }
+        ]
+      },
+      "email_digests": {
+        "total_sent": 0,
+        "successful": 0,
+        "failed": 0,
+        "details": [
+          {
+            "recipient": "sample string",
+            "success": false,
+            "message": "sample string"
+          }
+        ]
+      },
+      "notion_sync": {
+        "success": false,
+        "page_url": "sample string",
+        "message": "sample string"
+      },
+      "calendar_invite": {
+        "success": false,
+        "event_date": "sample string",
+        "message": "sample string"
+      }
+    },
+    "overall_success": false,
+    "summary": "sample string"
+  }
+}

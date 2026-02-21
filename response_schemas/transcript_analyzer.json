@@ -1,0 +1,69 @@
+{
+  "agent_name": "Transcript Analyzer Agent",
+  "agent_id": "69996e01771423cce61cd171",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "executive_summary": { "type": "string" },
+      "meeting_type": { "type": "string" },
+      "decisions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decision": { "type": "string" },
+            "owner": { "type": "string" },
+            "date": { "type": "string" },
+            "rationale": { "type": "string" }
+          },
+          "required": ["decision", "owner", "date", "rationale"],
+          "additionalProperties": false
+        }
+      },
+      "risks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "issue": { "type": "string" },
+            "raised_by": { "type": "string" },
+            "impact": { "type": "string" },
+            "suggested_owner": { "type": "string" }
+          },
+          "required": ["issue", "raised_by", "impact", "suggested_owner"],
+          "additionalProperties": false
+        }
+      },
+      "open_questions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "question": { "type": "string" },
+            "raised_by": { "type": "string" },
+            "suggested_resolver": { "type": "string" }
+          },
+          "required": ["question", "raised_by", "suggested_resolver"],
+          "additionalProperties": false
+        }
+      },
+      "topic_segments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "topic": { "type": "string" },
+            "summary": { "type": "string" }
+          },
+          "required": ["topic", "summary"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["executive_summary", "meeting_type", "decisions", "risks", "open_questions", "topic_segments"],
+    "additionalProperties": false
+  }
+}
